@@ -1,5 +1,7 @@
 # Build a VS Code agent on agentgateway
 
+> 📖 **Read the write-up:** [VS Code Agents on agentgateway: Custom Models and Entra MCP](https://webofmike.com/vscode-agent-agentgateway/)
+
 This repo shows, one click at a time, how to set up an AI agent in Visual Studio Code where every model call and every tool call goes through [agentgateway](https://agentgateway.dev).
 
 When you finish, you will have:
