@@ -1,6 +1,6 @@
 # Troubleshooting
 
-We hit each of these errors while building this guide. Start with the gateway log. It usually names the cause:
+We hit each VS Code error below while building this guide. The two Cursor rows come from Cursor's own code and community reports, not from a test run. Start with the gateway log. It usually names the cause:
 
 ```bash
 docker logs --since 5m agentgateway 2>&1 | grep -E 'error|status_code=(4|5)[0-9][0-9]' | tail -5
@@ -18,6 +18,8 @@ docker logs --since 5m agentgateway 2>&1 | grep -E 'error|status_code=(4|5)[0-9]
 | A tool call fails. The gateway log shows `upstream call timeout` | DeepWiki took too long to answer a broad question. | Ask a narrower question, or try again. |
 | The custom agent runs on a different model than its `model:` line | The chat already had a model picked, or the `model:` value does not match. | Start a new chat and select the agent first. Write the model as `<model name> (customendpoint)`. |
 | Chat, agents and MCP servers are missing | The folder is not trusted. | Run **Workspaces: Manage Workspace Trust** and trust the folder. |
+| Cursor: the chat hangs and the gateway log shows nothing | Cursor calls custom models from its own servers, which can't reach `localhost`. | Give the gateway a public HTTPS address and use it, plus `/v1`, as **Override OpenAI Base URL** (lab 005, Step 1). |
+| Cursor: the MCP sign-in ends with a Microsoft error page | The Entra app is missing Cursor's redirect URIs. | Add `cursor://anysphere.cursor-mcp/oauth/callback` and `http://localhost:8787/callback` under **Authentication > Mobile and desktop applications** (lab 001, Step 1, item 5). |
 
 ## Screenshots of the errors
 

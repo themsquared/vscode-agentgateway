@@ -58,6 +58,8 @@ Approve the tool calls with **Allow Once**, as in lab 003. The agent calls DeepW
 
 > **Note:** VS Code keeps the model you last picked in a chat. If you chose a model in that chat before you switched to the agent, VS Code keeps your choice. In the screenshot above it stayed on GPT-5.4. Start a new chat and select the agent first to get the model from the agent file.
 
+Optional next: [005 - Use the same gateway from Cursor](005-cursor-gateway-models-mcp.md). Do it before the cleanup below, because it uses the same gateway.
+
 ## Cleanup
 
 Stop and remove the gateway:

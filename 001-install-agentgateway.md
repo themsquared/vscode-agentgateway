@@ -45,6 +45,13 @@ VS Code signs in to Entra as this app, and agentgateway checks tokens issued for
    ```
 
    VS Code listens on `http://127.0.0.1:<random port>/` while you sign in. Entra ignores the port on loopback addresses for this platform type, so the first entry covers every port VS Code picks. The second entry is VS Code's fallback when the loopback method fails.
+
+   If you will also try Cursor ([lab 005](005-cursor-gateway-models-mcp.md)), add Cursor's two redirect URIs on the same platform:
+
+   ```
+   cursor://anysphere.cursor-mcp/oauth/callback
+   http://localhost:8787/callback
+   ```
 6. Go to **Manifest** and make sure the access token version is 2. In the manifest JSON, find `"requestedAccessTokenVersion"` under `"api"`, set it to `2`, and click **Save**. agentgateway checks for the v2.0 issuer, `https://login.microsoftonline.com/<tenant-id>/v2.0`.
 7. Give yourself the role. Open **Enterprise applications** (search for it the same way), open `agentgateway-mcp`, click **Users and groups > Add user/group**, pick your user, pick the **MCP Admin** role, and click **Assign**.
 
@@ -58,7 +65,7 @@ az ad app show --id <your-client-id> \
   -o json
 ```
 
-Expected output:
+Expected output (if you added Cursor's redirect URIs, they are in the `redirects` list too):
 
 ```json
 {

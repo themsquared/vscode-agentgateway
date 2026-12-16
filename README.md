@@ -47,6 +47,7 @@ Do these in order. Each lab ends with a check, so you know it worked before you 
 | [002 - Add the gateway models to VS Code](002-vscode-gateway-models.md) | Add GPT-5.4 and Claude Sonnet 5.5 to VS Code as a Custom Endpoint | 10 min |
 | [003 - Connect the MCP server with Entra sign-in](003-vscode-mcp-entra-oauth.md) | Add the gateway MCP server, sign in with Entra, and have the agent call a tool | 10 min |
 | [004 - Create a custom agent](004-vscode-custom-agent.md) | Write an `.agent.md` file that pins a gateway model and the gateway MCP tools | 5 min |
+| [005 - Use the same gateway from Cursor](005-cursor-gateway-models-mcp.md) (optional, not yet tested) | Point Cursor at the same gateway models and the same Entra-protected MCP server | 15 min |
 
 If something goes wrong, see [troubleshooting.md](troubleshooting.md). Every error we hit while building this guide is there, with the fix.
 
@@ -60,3 +61,4 @@ If something goes wrong, see [troubleshooting.md](troubleshooting.md). Every err
 - A Microsoft Entra ID tenant where you can create an app registration and assign app roles
 - `curl` and `jq`
 - Optional: the Azure CLI (`az`), to check your Entra app from the terminal
+- Optional, for lab 005: [Cursor](https://cursor.com/) signed in to a Cursor account, and [`cloudflared`](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/trycloudflare/) or another way to give the gateway a public HTTPS address
